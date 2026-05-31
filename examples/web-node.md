@@ -1,6 +1,6 @@
 # Example adaptation — Node / web project
 
-Fill the placeholders in `.claude/commands/uprompt.md` like this:
+Fill the placeholders in `.claude/commands/up.md` like this:
 
 ```
 - **VERIFY WITH:** `npm test && npm run typecheck && npm run lint && npm run build`
@@ -12,9 +12,9 @@ Fill the placeholders in `.claude/commands/uprompt.md` like this:
 Usage:
 
 ```
-/uprompt the date picker shows yesterday in the Sydney timezone, off by one
-/uprompt add a loading skeleton to the dashboard cards
-/uprompt the /api/orders endpoint 500s when the cart is empty — fix and add a test
+/up the date picker shows yesterday in the Sydney timezone, off by one
+/up add a loading skeleton to the dashboard cards
+/up the /api/orders endpoint 500s when the cart is empty — fix and add a test
 ```
 
 The command reads the relevant files, finds the root cause, applies the fix,

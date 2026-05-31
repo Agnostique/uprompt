@@ -1,12 +1,13 @@
-# /uprompt
+# uprompt
 
 **Turn a plain-language note into a disciplined engineering task** — for
 [Claude Code](https://claude.com/claude-code) and any Claude-based coding agent.
+The project is **uprompt**; the command you type is **`/up`**.
 
 You write casually:
 
 ```
-/uprompt the checkout button overlaps the total on small screens, fix it
+/up the checkout button overlaps the total on small screens, fix it
 ```
 
 …and the command runs a rigorous flow: **read the code → find the root cause →
@@ -21,7 +22,7 @@ tell you exactly what to eyeball.**
 
 Casual instructions get casual results. The same agent that flails on
 "make it better" does great work when the request carries standing rules and
-hard-won context. `/uprompt` bakes that discipline into a single reusable command:
+hard-won context. `/up` bakes that discipline into a single reusable command:
 
 - **No screenshots as proof.** Verify with assertions, logs, test runner, and
   build — let the *human* confirm the pixels. (This was born on a project where a
@@ -39,11 +40,11 @@ Only the verify commands and protected zones change.
 
 ## Why would you use this?
 
-Plain Claude Code already reads code and makes changes. `/uprompt` is worth it
+Plain Claude Code already reads code and makes changes. `/up` is worth it
 when you keep hitting the same friction:
 
 - **You repeat the same rules every time.** "Don't touch the schema, run the
-  tests, don't push." `/uprompt` says it once, every run, automatically — so a
+  tests, don't push." `/up` says it once, every run, automatically — so a
   one-line request still lands inside your guardrails.
 - **You got burned by a confident-but-wrong "done."** The command verifies with
   tests/logs/build and is told never to fake a PASS — it reports what actually
@@ -72,7 +73,22 @@ better — you don't need the read→fix→verify→commit machinery. See the
 > Note: there is **no** "paste a GitHub URL and it auto-installs" feature in
 > Claude Code. Use one of the two methods below.
 
-### Option A — as a plugin (auto-updates)
+### Option A — manual copy (recommended · bare `/up`)
+
+Copy [`commands/up.md`](commands/up.md) into your project:
+
+```
+your-project/.claude/commands/up.md
+```
+
+For **all** your projects instead, drop it in `~/.claude/commands/up.md`.
+Project- and user-level commands are **not** namespaced, so it's just **`/up`**.
+Available immediately (no restart).
+
+> **The command name is just the filename.** It ships as `up.md` → `/up`. Rename
+> it for a different trigger — `fix.md` → `/fix`, `uprompt.md` → `/uprompt`, etc.
+
+### Option B — as a plugin (auto-updates · namespaced command)
 
 ```
 /plugin marketplace add Agnostique/uprompt
@@ -80,47 +96,30 @@ better — you don't need the read→fix→verify→commit machinery. See the
 /reload-plugins
 ```
 
-The command is then available as **`/uprompt:uprompt`** — Claude Code namespaces
-every plugin command as `plugin:command`. Tab-complete it with `/up` + Tab.
-Update later with `/plugin marketplace update uprompt`.
-
-Want a bare `/uprompt` instead of the namespaced form? Use Option B.
-
-### Option B — manual copy (bare `/uprompt`)
-
-Copy [`commands/uprompt.md`](commands/uprompt.md) into your project:
-
-```
-your-project/.claude/commands/uprompt.md
-```
-
-For **all** your projects instead, drop it in `~/.claude/commands/uprompt.md`.
-Project- and user-level commands are **not** namespaced, so it's just
-**`/uprompt`**. Available immediately (no restart).
-
-> **The command name is just the filename.** Rename it to whatever you like for a
-> shorter trigger — `up.md` → `/up`, `fix.md` → `/fix`, etc.
+Because Claude Code namespaces every plugin command as `plugin:command`, the
+plugin form is **`/uprompt:up`** (tab-complete with `/up` + Tab). Update later
+with `/plugin marketplace update uprompt`. Want the bare `/up`? Use Option A.
 
 ### Then: adapt it
 
-Open the installed `uprompt.md` and fill the `<placeholders>`:
+Open the installed `up.md` and fill the `<placeholders>`:
 - **VERIFY WITH** — your automated checks (e.g. `npm test && npm run lint`)
 - **PROTECTED** — files/modules the agent must not touch
 - **QUALITY BAR**, **LEGAL/COMPLIANCE** — as needed
 
 *(Optional)* Paste [`templates/CLAUDE-rules-snippet.md`](templates/CLAUDE-rules-snippet.md)
 into your project's `CLAUDE.md` so the standing rules apply to **every** message,
-not only `/uprompt` ones.
+not only `/up` ones.
 
 ## Usage
 
 ```
-/uprompt the date picker is off by one in the Sydney timezone
-/uprompt add a loading skeleton to the dashboard cards
-/uprompt the /api/orders endpoint 500s when the cart is empty — fix and add a test
+/up the date picker is off by one in the Sydney timezone
+/up add a loading skeleton to the dashboard cards
+/up the /api/orders endpoint 500s when the cart is empty — fix and add a test
 ```
 
-Use `/uprompt` for **work** (fix/change/add). For **questions** ("what does this
+Use `/up` for **work** (fix/change/add). For **questions** ("what does this
 do?"), plain text is enough.
 
 ## The flow

@@ -1,6 +1,6 @@
 # Walkthrough — what you type vs. what happens
 
-`/uprompt` is built for **doing work in a codebase** (fix / change / add), with
+`/up` is built for **doing work in a codebase** (fix / change / add), with
 verification and a commit at the end. For pure questions ("what does this do?"),
 plain text is better — you don't need the command's full flow.
 
@@ -14,7 +14,7 @@ project's own test/build commands.)
 
 **You type:**
 ```
-/uprompt the checkout button overlaps the total on small screens, fix it
+/up the checkout button overlaps the total on small screens, fix it
 ```
 
 **What the command does:**
@@ -40,7 +40,7 @@ No push (your call).
 
 **You type:**
 ```
-/uprompt add a loading skeleton to the dashboard cards while data fetches
+/up add a loading skeleton to the dashboard cards while data fetches
 ```
 
 **What it does:** reads the dashboard + data hook → adds a `Skeleton` shown while
@@ -59,7 +59,7 @@ scaffold rather than just advice.
 
 **You type:**
 ```
-/uprompt what's needed to launch a simple landing page website? set it up
+/up what's needed to launch a simple landing page website? set it up
 ```
 
 **What it does:**
@@ -84,7 +84,7 @@ Notice it **scaffolds + verifies + commits**, but stops at the deploy — going
 live is intentionally the human's action, not the agent's.
 
 > Tip: if you only wanted *advice* ("what are my options to host a site?"),
-> skip `/uprompt` and just ask in plain text — you'll get a comparison, not files.
+> skip `/up` and just ask in plain text — you'll get a comparison, not files.
 
 ---
 
@@ -92,7 +92,7 @@ live is intentionally the human's action, not the agent's.
 
 **You type:**
 ```
-/uprompt the user list re-renders the whole table on every keystroke in the search box
+/up the user list re-renders the whole table on every keystroke in the search box
 ```
 
 **What it does:** reads the list + search → root cause (no debounce, no memo) →
@@ -108,7 +108,7 @@ confirm it stays smooth with 1k+ rows."
 
 | You want… | Use |
 |---|---|
-| Fix / change / add code, with verification + commit | `/uprompt <task>` |
+| Fix / change / add code, with verification + commit | `/up <task>` |
 | An explanation or comparison ("what does X do?", "which library?") | plain text |
 | A deploy / release / production push | do it yourself — the command won't |
 

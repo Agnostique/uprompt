@@ -1,6 +1,6 @@
 # CLAUDE.md rules snippet (optional but recommended)
 
-The `/uprompt` command only triggers when you type `/uprompt ...`.
+The `/up` command only triggers when you type `/up ...`.
 To make the **standing rules apply to *every* message** (even plain-language ones,
 without the command), paste the block below at the end of your project's
 `CLAUDE.md`. Fill in the `<placeholders>` for your project.

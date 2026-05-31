@@ -4,7 +4,7 @@ This is the setup the command was originally born from: a Unity mobile game driv
 through an MCP server, where screenshot-based verification was unreliable and
 expensive, so everything is verified numerically instead.
 
-Fill the placeholders in `.claude/commands/uprompt.md` like this:
+Fill the placeholders in `.claude/commands/up.md` like this:
 
 ```
 - **VERIFY WITH:** EditMode/PlayMode test runner + `dotnet build -c Release` + console-log assertions (`read_console`).
@@ -16,9 +16,9 @@ Fill the placeholders in `.claude/commands/uprompt.md` like this:
 Usage:
 
 ```
-/uprompt the checkers don't sit flat on the board, they float
-/uprompt the right-side panel overlaps the board in landscape — move it into the letterbox
-/uprompt play a sfx when the dice land, reuse the existing roll sound
+/up the checkers don't sit flat on the board, they float
+/up the right-side panel overlaps the board in landscape — move it into the letterbox
+/up play a sfx when the dice land, reuse the existing roll sound
 ```
 
 ### Why "no screenshots" matters here

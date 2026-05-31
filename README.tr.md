@@ -1,13 +1,13 @@
-# /uprompt
+# uprompt
 
 **Günlük dille yazdığın notu disiplinli bir yazılım görevine çevirir** —
 [Claude Code](https://claude.com/claude-code) ve Claude tabanlı kodlama
-ajanları için.
+ajanları için. Projenin adı **uprompt**; yazdığın komut **`/up`**.
 
 Sen rahatça yazarsın:
 
 ```
-/uprompt küçük ekranlarda ödeme butonu toplam tutarın üstüne biniyor, düzelt
+/up küçük ekranlarda ödeme butonu toplam tutarın üstüne biniyor, düzelt
 ```
 
 …komut titiz bir akış yürütür: **kodu oku → kök-nedeni bul → düzelt →
@@ -22,7 +22,7 @@ kontrol etmen gerektiğini söyle.**
 
 Gelişigüzel talimat, gelişigüzel sonuç verir. "Daha iyi yap" deyince debelenen
 aynı ajan, istek kalıcı kurallar ve birikmiş bağlam taşıdığında harika iş çıkarır.
-`/uprompt` bu disiplini tek, tekrar kullanılabilir bir komuta gömer:
+`/up` bu disiplini tek, tekrar kullanılabilir bir komuta gömer:
 
 - **Kanıt olarak screenshot yok.** Doğrulama; assertion, log, test-runner ve
   build ile yapılır — pikselleri *insan* onaylar. (Bu, bir render-capture aracının
@@ -40,11 +40,11 @@ doğrulama komutları ve dokunulmaz bölgeler değişir.
 
 ## Neden kullanmalısın?
 
-Düz Claude Code zaten kodu okuyup değişiklik yapıyor. `/uprompt`, şu sürtünmeleri
+Düz Claude Code zaten kodu okuyup değişiklik yapıyor. `/up`, şu sürtünmeleri
 sürekli yaşıyorsan değer katar:
 
 - **Aynı kuralları her seferinde tekrar yazıyorsun.** "Şemaya dokunma, testleri
-  çalıştır, push etme." `/uprompt` bunu bir kez söyler, her çalışmada otomatik
+  çalıştır, push etme." `/up` bunu bir kez söyler, her çalışmada otomatik
   uygular — tek satırlık istek bile senin sınırların içinde kalır.
 - **"Oldu" deyip aslında yanlış yapan bir sonuçla yandın.** Komut; test/log/build
   ile doğrular ve sahte PASS uydurmaması söylenmiştir — gerçekten ne geçtiğini
@@ -72,7 +72,22 @@ oku→düzelt→doğrula→commit mekanizmasına gerek yok. Görev-mi-soru-mu ay
 > Not: Claude Code'da "GitHub linki yapıştır, otomatik kurulsun" diye bir özellik
 > **yok**. Aşağıdaki iki yöntemden birini kullan.
 
-### Yöntem A — plugin olarak (otomatik güncellenir)
+### Yöntem A — elle kopyalama (önerilen · çıplak `/up`)
+
+[`commands/up.md`](commands/up.md) dosyasını projene kopyala:
+
+```
+projen/.claude/commands/up.md
+```
+
+Tüm projelerinde geçerli olsun istersen `~/.claude/commands/up.md` altına koy.
+Proje- ve kullanıcı-seviyesi komutlar namespace'lenmez, yani sadece **`/up`**.
+Anında kullanılabilir (restart gerekmez).
+
+> **Komutun adı = dosyanın adı.** Bu `up.md` → `/up` olarak gelir. Farklı bir
+> tetikleyici istersen yeniden adlandır: `fix.md` → `/fix`, `uprompt.md` → `/uprompt`, vb.
+
+### Yöntem B — plugin olarak (otomatik güncellenir · namespace'li komut)
 
 ```
 /plugin marketplace add Agnostique/uprompt
@@ -80,47 +95,30 @@ oku→düzelt→doğrula→commit mekanizmasına gerek yok. Görev-mi-soru-mu ay
 /reload-plugins
 ```
 
-Komut bundan sonra **`/uprompt:uprompt`** olarak çıkar — Claude Code tüm plugin
-komutlarını `plugin:komut` şeklinde namespace'ler. `/up` + **Tab** ile otomatik
-tamamla. Güncelleme: `/plugin marketplace update uprompt`.
-
-Namespace'li yerine çıplak `/uprompt` istiyorsan Yöntem B'yi kullan.
-
-### Yöntem B — elle kopyalama (çıplak `/uprompt`)
-
-[`commands/uprompt.md`](commands/uprompt.md) dosyasını projene kopyala:
-
-```
-projen/.claude/commands/uprompt.md
-```
-
-Tüm projelerinde geçerli olsun istersen `~/.claude/commands/uprompt.md` altına
-koy. Proje- ve kullanıcı-seviyesi komutlar namespace'lenmez, yani sadece
-**`/uprompt`**. Anında kullanılabilir (restart gerekmez).
-
-> **Komutun adı = dosyanın adı.** Daha kısa bir tetikleyici için yeniden adlandır:
-> `up.md` → `/up`, `fix.md` → `/fix`, vb.
+Claude Code tüm plugin komutlarını `plugin:komut` şeklinde namespace'lediği için
+plugin biçimi **`/uprompt:up`** olur (`/up` + **Tab** ile tamamla). Güncelleme:
+`/plugin marketplace update uprompt`. Çıplak `/up` istiyorsan Yöntem A'yı kullan.
 
 ### Sonra: uyarla
 
-Kurduğun `uprompt.md`'yi aç ve `<placeholder>`'ları doldur:
+Kurduğun `up.md`'yi aç ve `<placeholder>`'ları doldur:
 - **VERIFY WITH** — otomatik doğrulama komutların (ör. `npm test && npm run lint`)
 - **PROTECTED** — ajanın dokunmaması gereken dosya/modüller
 - **QUALITY BAR**, **LEGAL/COMPLIANCE** — gerektikçe
 
 *(İsteğe bağlı)* [`templates/CLAUDE-rules-snippet.md`](templates/CLAUDE-rules-snippet.md)
 içeriğini projenin `CLAUDE.md` dosyasının sonuna yapıştır ki kalıcı kurallar
-sadece `/uprompt` mesajlarında değil **her** mesajda geçerli olsun.
+sadece `/up` mesajlarında değil **her** mesajda geçerli olsun.
 
 ## Kullanım
 
 ```
-/uprompt tarih seçici Sydney saat diliminde bir gün geri gösteriyor
-/uprompt dashboard kartlarına yükleniyor iskeleti ekle
-/uprompt sepet boşken /api/orders 500 veriyor — düzelt ve test ekle
+/up tarih seçici Sydney saat diliminde bir gün geri gösteriyor
+/up dashboard kartlarına yükleniyor iskeleti ekle
+/up sepet boşken /api/orders 500 veriyor — düzelt ve test ekle
 ```
 
-`/uprompt`'u **iş** için kullan (düzelt/değiştir/ekle). **Soru** için ("bu ne
+`/up`'u **iş** için kullan (düzelt/değiştir/ekle). **Soru** için ("bu ne
 işe yarıyor?") düz metin yeterli.
 
 ## Akış

@@ -1,6 +1,6 @@
 # Example adaptation — Python project
 
-Fill the placeholders in `.claude/commands/uprompt.md` like this:
+Fill the placeholders in `.claude/commands/up.md` like this:
 
 ```
 - **VERIFY WITH:** `pytest -q && mypy . && ruff check .`
@@ -12,9 +12,9 @@ Fill the placeholders in `.claude/commands/uprompt.md` like this:
 Usage:
 
 ```
-/uprompt the CSV import drops rows with a trailing comma — fix and add a test
-/uprompt cache the get_user() call, it hits the DB on every request
-/uprompt the retry backoff is linear, make it exponential with jitter
+/up the CSV import drops rows with a trailing comma — fix and add a test
+/up cache the get_user() call, it hits the DB on every request
+/up the retry backoff is linear, make it exponential with jitter
 ```
 
 The command reads the relevant modules, finds the root cause, applies the fix,
