@@ -72,16 +72,21 @@ oku→düzelt→doğrula→commit mekanizmasına gerek yok. Görev-mi-soru-mu ay
 > Not: Claude Code'da "GitHub linki yapıştır, otomatik kurulsun" diye bir özellik
 > **yok**. Aşağıdaki iki yöntemden birini kullan.
 
-### Yöntem A — plugin olarak (tek komut)
+### Yöntem A — plugin olarak (otomatik güncellenir)
 
 ```
 /plugin marketplace add Agnostique/uprompt
 /plugin install uprompt@uprompt
+/reload-plugins
 ```
 
-`/uprompt` artık kullanılabilir. Güncelleme: `/plugin marketplace update uprompt`.
+Komut bundan sonra **`/uprompt:uprompt`** olarak çıkar — Claude Code tüm plugin
+komutlarını `plugin:komut` şeklinde namespace'ler. `/up` + **Tab** ile otomatik
+tamamla. Güncelleme: `/plugin marketplace update uprompt`.
 
-### Yöntem B — elle kopyalama (tek dosya)
+Namespace'li yerine çıplak `/uprompt` istiyorsan Yöntem B'yi kullan.
+
+### Yöntem B — elle kopyalama (çıplak `/uprompt`)
 
 [`commands/uprompt.md`](commands/uprompt.md) dosyasını projene kopyala:
 
@@ -90,7 +95,8 @@ projen/.claude/commands/uprompt.md
 ```
 
 Tüm projelerinde geçerli olsun istersen `~/.claude/commands/uprompt.md` altına
-koy. Anında kullanılabilir (restart gerekmez).
+koy. Proje- ve kullanıcı-seviyesi komutlar namespace'lenmez, yani sadece
+**`/uprompt`**. Anında kullanılabilir (restart gerekmez).
 
 ### Sonra: uyarla
 

@@ -72,16 +72,21 @@ better — you don't need the read→fix→verify→commit machinery. See the
 > Note: there is **no** "paste a GitHub URL and it auto-installs" feature in
 > Claude Code. Use one of the two methods below.
 
-### Option A — as a plugin (one command)
+### Option A — as a plugin (auto-updates)
 
 ```
 /plugin marketplace add Agnostique/uprompt
 /plugin install uprompt@uprompt
+/reload-plugins
 ```
 
-`/uprompt` is then available. Update later with `/plugin marketplace update uprompt`.
+The command is then available as **`/uprompt:uprompt`** — Claude Code namespaces
+every plugin command as `plugin:command`. Tab-complete it with `/up` + Tab.
+Update later with `/plugin marketplace update uprompt`.
 
-### Option B — manual copy (single file)
+Want a bare `/uprompt` instead of the namespaced form? Use Option B.
+
+### Option B — manual copy (bare `/uprompt`)
 
 Copy [`commands/uprompt.md`](commands/uprompt.md) into your project:
 
@@ -90,7 +95,8 @@ your-project/.claude/commands/uprompt.md
 ```
 
 For **all** your projects instead, drop it in `~/.claude/commands/uprompt.md`.
-It's available immediately (no restart).
+Project- and user-level commands are **not** namespaced, so it's just
+**`/uprompt`**. Available immediately (no restart).
 
 ### Then: adapt it
 
