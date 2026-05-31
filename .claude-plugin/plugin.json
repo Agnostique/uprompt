@@ -1,0 +1,11 @@
+{
+  "name": "uprompt",
+  "description": "Turn a plain-language note into a disciplined task: read & diagnose, apply, verify with tests/logs (not screenshots), commit. Domain-agnostic Claude Code slash command.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agnostique"
+  },
+  "homepage": "https://github.com/Agnostique/uprompt",
+  "repository": "https://github.com/Agnostique/uprompt",
+  "license": "LicenseRef-PolyForm-Noncommercial-1.0.0"
+}

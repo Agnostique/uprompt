@@ -1,0 +1,13 @@
+{
+  "name": "uprompt",
+  "owner": {
+    "name": "Agnostique"
+  },
+  "plugins": [
+    {
+      "name": "uprompt",
+      "source": "./",
+      "description": "Turn a plain-language note into a disciplined task: read & diagnose, apply, verify with tests/logs (not screenshots), commit."
+    }
+  ]
+}

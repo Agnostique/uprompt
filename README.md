@@ -37,25 +37,71 @@ hard-won context. `/uprompt` bakes that discipline into a single reusable comman
 The pattern is **domain-agnostic** — Unity, web, mobile, backend, data, anything.
 Only the verify commands and protected zones change.
 
+## Why would you use this?
+
+Plain Claude Code already reads code and makes changes. `/uprompt` is worth it
+when you keep hitting the same friction:
+
+- **You repeat the same rules every time.** "Don't touch the schema, run the
+  tests, don't push." `/uprompt` says it once, every run, automatically — so a
+  one-line request still lands inside your guardrails.
+- **You got burned by a confident-but-wrong "done."** The command verifies with
+  tests/logs/build and is told never to fake a PASS — it reports what actually
+  passed and hands the visual check to you. Fewer "it said it worked" surprises.
+- **The agent rediscovers solved problems.** The "solved — don't redo" section is
+  memory you grow: each tricky bug's root cause is written down so the next run
+  doesn't walk back into the same dead-end.
+- **You want a consistent, reviewable trail.** Every task ends in one conventional
+  commit — never a push, never a surprise deploy. You stay the release gate.
+- **Screenshots are unreliable or expensive in your setup.** (Headless CI, an MCP
+  that returns gray frames, image-token cost.) Numeric verification sidesteps all
+  of it.
+
+### Who it's for
+Solo devs and small teams who drive a codebase through Claude Code and want
+casual requests to behave like disciplined tasks — without writing a paragraph of
+instructions each time.
+
+### When *not* to reach for it
+For an explanation or a "which library should I use?" question, plain text is
+better — you don't need the read→fix→verify→commit machinery. See the
+[walkthrough](examples/walkthrough.md) for the task-vs-question line.
+
 ## Install
 
-1. Copy the command into your project:
-   ```
-   your-project/.claude/commands/uprompt.md
-   ```
-   (Copy this repo's `.claude/commands/uprompt.md`.) For all your projects
-   instead, drop it in `~/.claude/commands/uprompt.md`.
+> Note: there is **no** "paste a GitHub URL and it auto-installs" feature in
+> Claude Code. Use one of the two methods below.
 
-2. Open `.claude/commands/uprompt.md` and fill the `<placeholders>`:
-   - **VERIFY WITH** — your automated checks (e.g. `npm test && npm run lint`)
-   - **PROTECTED** — files/modules the agent must not touch
-   - **QUALITY BAR**, **LEGAL/COMPLIANCE** — as needed
+### Option A — as a plugin (one command)
 
-3. *(Optional)* Paste [`templates/CLAUDE-rules-snippet.md`](templates/CLAUDE-rules-snippet.md)
-   into your project's `CLAUDE.md` so the standing rules apply to **every**
-   message, not only `/uprompt` ones.
+```
+/plugin marketplace add Agnostique/uprompt
+/plugin install uprompt@uprompt
+```
 
-That's it — `/uprompt` is available immediately (no restart).
+`/uprompt` is then available. Update later with `/plugin marketplace update uprompt`.
+
+### Option B — manual copy (single file)
+
+Copy [`commands/uprompt.md`](commands/uprompt.md) into your project:
+
+```
+your-project/.claude/commands/uprompt.md
+```
+
+For **all** your projects instead, drop it in `~/.claude/commands/uprompt.md`.
+It's available immediately (no restart).
+
+### Then: adapt it
+
+Open the installed `uprompt.md` and fill the `<placeholders>`:
+- **VERIFY WITH** — your automated checks (e.g. `npm test && npm run lint`)
+- **PROTECTED** — files/modules the agent must not touch
+- **QUALITY BAR**, **LEGAL/COMPLIANCE** — as needed
+
+*(Optional)* Paste [`templates/CLAUDE-rules-snippet.md`](templates/CLAUDE-rules-snippet.md)
+into your project's `CLAUDE.md` so the standing rules apply to **every** message,
+not only `/uprompt` ones.
 
 ## Usage
 
@@ -80,6 +126,7 @@ do?"), plain text is enough.
 ## Adapt it
 
 See [`examples/`](examples/):
+- [**Walkthrough — what you type vs. what happens**](examples/walkthrough.md) — annotated, start here
 - [Unity (with Unity-MCP)](examples/unity-mcp.md) — where it started
 - [Node / web](examples/web-node.md)
 - [Python](examples/python.md)

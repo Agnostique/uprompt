@@ -38,25 +38,70 @@ aynı ajan, istek kalıcı kurallar ve birikmiş bağlam taşıdığında harika
 Desen **alandan bağımsız** — Unity, web, mobil, backend, veri, her şey. Sadece
 doğrulama komutları ve dokunulmaz bölgeler değişir.
 
+## Neden kullanmalısın?
+
+Düz Claude Code zaten kodu okuyup değişiklik yapıyor. `/uprompt`, şu sürtünmeleri
+sürekli yaşıyorsan değer katar:
+
+- **Aynı kuralları her seferinde tekrar yazıyorsun.** "Şemaya dokunma, testleri
+  çalıştır, push etme." `/uprompt` bunu bir kez söyler, her çalışmada otomatik
+  uygular — tek satırlık istek bile senin sınırların içinde kalır.
+- **"Oldu" deyip aslında yanlış yapan bir sonuçla yandın.** Komut; test/log/build
+  ile doğrular ve sahte PASS uydurmaması söylenmiştir — gerçekten ne geçtiğini
+  raporlar, görsel kontrolü sana bırakır. "Çalıştı dedi ama olmamış" sürprizi azalır.
+- **Ajan çözülmüş sorunları yeniden keşfediyor.** "Çözüldü — tekrar etme" bölümü
+  senin büyüttüğün bir hafıza: her zorlu bug'ın kök-nedeni yazılır, bir sonraki
+  çalışma aynı çıkmaza girmez.
+- **Tutarlı, gözden geçirilebilir bir iz istiyorsun.** Her görev tek conventional
+  commit ile biter — asla push, asla sürpriz deploy. Yayın kapısı hep sende.
+- **Senin kurulumunda screenshot güvenilmez ya da pahalı.** (Headless CI, gri kare
+  döndüren bir MCP, görsel-token maliyeti.) Sayısal doğrulama bunların hepsini atlar.
+
+### Kime göre?
+Bir kod tabanını Claude Code ile yürüten bireysel geliştiriciler ve küçük ekipler —
+her seferinde bir paragraf talimat yazmadan, gelişigüzel isteklerin disiplinli
+görevler gibi davranmasını isteyenler.
+
+### Ne zaman kullanma?
+Bir açıklama ya da "hangi kütüphaneyi kullanayım?" sorusu için düz metin daha iyi —
+oku→düzelt→doğrula→commit mekanizmasına gerek yok. Görev-mi-soru-mu ayrımı için
+[walkthrough](examples/walkthrough.md)'a bak.
+
 ## Kurulum
 
-1. Komutu projene kopyala:
-   ```
-   projen/.claude/commands/uprompt.md
-   ```
-   (Bu reponun `.claude/commands/uprompt.md` dosyasını kopyala.) Tüm projelerinde
-   geçerli olsun istersen `~/.claude/commands/uprompt.md` altına koy.
+> Not: Claude Code'da "GitHub linki yapıştır, otomatik kurulsun" diye bir özellik
+> **yok**. Aşağıdaki iki yöntemden birini kullan.
 
-2. `.claude/commands/uprompt.md`'yi aç ve `<placeholder>`'ları doldur:
-   - **VERIFY WITH** — otomatik doğrulama komutların (ör. `npm test && npm run lint`)
-   - **PROTECTED** — ajanın dokunmaması gereken dosya/modüller
-   - **QUALITY BAR**, **LEGAL/COMPLIANCE** — gerektikçe
+### Yöntem A — plugin olarak (tek komut)
 
-3. *(İsteğe bağlı)* [`templates/CLAUDE-rules-snippet.md`](templates/CLAUDE-rules-snippet.md)
-   içeriğini projenin `CLAUDE.md` dosyasının sonuna yapıştır ki kalıcı kurallar
-   sadece `/uprompt` mesajlarında değil **her** mesajda geçerli olsun.
+```
+/plugin marketplace add Agnostique/uprompt
+/plugin install uprompt@uprompt
+```
 
-Bu kadar — `/uprompt` anında kullanılabilir (restart gerekmez).
+`/uprompt` artık kullanılabilir. Güncelleme: `/plugin marketplace update uprompt`.
+
+### Yöntem B — elle kopyalama (tek dosya)
+
+[`commands/uprompt.md`](commands/uprompt.md) dosyasını projene kopyala:
+
+```
+projen/.claude/commands/uprompt.md
+```
+
+Tüm projelerinde geçerli olsun istersen `~/.claude/commands/uprompt.md` altına
+koy. Anında kullanılabilir (restart gerekmez).
+
+### Sonra: uyarla
+
+Kurduğun `uprompt.md`'yi aç ve `<placeholder>`'ları doldur:
+- **VERIFY WITH** — otomatik doğrulama komutların (ör. `npm test && npm run lint`)
+- **PROTECTED** — ajanın dokunmaması gereken dosya/modüller
+- **QUALITY BAR**, **LEGAL/COMPLIANCE** — gerektikçe
+
+*(İsteğe bağlı)* [`templates/CLAUDE-rules-snippet.md`](templates/CLAUDE-rules-snippet.md)
+içeriğini projenin `CLAUDE.md` dosyasının sonuna yapıştır ki kalıcı kurallar
+sadece `/uprompt` mesajlarında değil **her** mesajda geçerli olsun.
 
 ## Kullanım
 
@@ -81,6 +126,7 @@ işe yarıyor?") düz metin yeterli.
 ## Uyarlama
 
 [`examples/`](examples/) klasörüne bak:
+- [**Walkthrough — ne yazınca ne olur**](examples/walkthrough.md) — açıklamalı, buradan başla
 - [Unity (Unity-MCP ile)](examples/unity-mcp.md) — başladığı yer
 - [Node / web](examples/web-node.md)
 - [Python](examples/python.md)
