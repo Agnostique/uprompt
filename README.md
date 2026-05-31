@@ -98,6 +98,9 @@ For **all** your projects instead, drop it in `~/.claude/commands/uprompt.md`.
 Project- and user-level commands are **not** namespaced, so it's just
 **`/uprompt`**. Available immediately (no restart).
 
+> **The command name is just the filename.** Rename it to whatever you like for a
+> shorter trigger — `up.md` → `/up`, `fix.md` → `/fix`, etc.
+
 ### Then: adapt it
 
 Open the installed `uprompt.md` and fill the `<placeholders>`:

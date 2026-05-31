@@ -98,6 +98,9 @@ Tüm projelerinde geçerli olsun istersen `~/.claude/commands/uprompt.md` altın
 koy. Proje- ve kullanıcı-seviyesi komutlar namespace'lenmez, yani sadece
 **`/uprompt`**. Anında kullanılabilir (restart gerekmez).
 
+> **Komutun adı = dosyanın adı.** Daha kısa bir tetikleyici için yeniden adlandır:
+> `up.md` → `/up`, `fix.md` → `/fix`, vb.
+
 ### Sonra: uyarla
 
 Kurduğun `uprompt.md`'yi aç ve `<placeholder>`'ları doldur:
